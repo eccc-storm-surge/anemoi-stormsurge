@@ -136,8 +136,8 @@ diagnostics:
       offline: False
       authentication: False # Offline logging does not require MLflow credentials.
       tracking_uri: http://azathoth2.science.gc.ca:5000
-      experiment_name: 'Surge_ssh_NaN_as_0'
-      run_name: 'acc_batch_size_100' #change this
+      experiment_name: 'Test 1 Continuous'
+      run_name: 'Test 1 Continuous' #change this
     wandb: 
       entity: null
 
