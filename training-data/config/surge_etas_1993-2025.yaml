@@ -1,0 +1,114 @@
+dates:
+  start: '1993-01-01T01:00:00'
+  end: '2026-01-01T00:00:00'
+  frequency: 1h
+  missing: []
+
+build:
+  group_by: 24
+
+statistics:
+  allow_nans: [ETAS, SSHT]
+
+input:
+  anemoi-dataset:
+    concat:
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1993_anemoi.zarr
+        start: '1993-01-01T01:00:00'
+        end: '1994-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1994_anemoi.zarr
+        start: '1994-01-01T00:00:00'
+        end: '1995-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1995_anemoi.zarr
+        start: '1995-01-01T00:00:00'
+        end: '1996-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1996_anemoi.zarr
+        start: '1996-01-01T00:00:00'
+        end: '1997-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1997_anemoi.zarr
+        start: '1997-01-01T00:00:00'
+        end: '1998-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1998_anemoi.zarr
+        start: '1998-01-01T00:00:00'
+        end: '1999-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y1999_anemoi.zarr
+        start: '1999-01-01T00:00:00'
+        end: '2000-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2000_anemoi.zarr
+        start: '2000-01-01T00:00:00'
+        end: '2001-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2001_anemoi.zarr
+        start: '2001-01-01T00:00:00'
+        end: '2002-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2002_anemoi.zarr
+        start: '2002-01-01T00:00:00'
+        end: '2003-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2003_anemoi.zarr
+        start: '2003-01-01T00:00:00'
+        end: '2004-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2004_anemoi.zarr
+        start: '2004-01-01T00:00:00'
+        end: '2005-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2005_anemoi.zarr
+        start: '2005-01-01T00:00:00'
+        end: '2006-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2006_anemoi.zarr
+        start: '2006-01-01T00:00:00'
+        end: '2007-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2007_anemoi.zarr
+        start: '2007-01-01T00:00:00'
+        end: '2008-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2008_anemoi.zarr
+        start: '2008-01-01T00:00:00'
+        end: '2009-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2009_anemoi.zarr
+        start: '2009-01-01T00:00:00'
+        end: '2010-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2010_anemoi.zarr
+        start: '2010-01-01T00:00:00'
+        end: '2011-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2011_anemoi.zarr
+        start: '2011-01-01T00:00:00'
+        end: '2012-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2012_anemoi.zarr
+        start: '2012-01-01T00:00:00'
+        end: '2013-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2013_anemoi.zarr
+        start: '2013-01-01T00:00:00'
+        end: '2014-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2014_anemoi.zarr
+        start: '2014-01-01T00:00:00'
+        end: '2015-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2015_anemoi.zarr
+        start: '2015-01-01T00:00:00'
+        end: '2016-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2016_anemoi.zarr
+        start: '2016-01-01T00:00:00'
+        end: '2017-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2017_anemoi.zarr
+        start: '2017-01-01T00:00:00'
+        end: '2018-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2018_anemoi.zarr
+        start: '2018-01-01T00:00:00'
+        end: '2019-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2019_anemoi.zarr
+        start: '2019-01-01T00:00:00'
+        end: '2020-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2020_anemoi.zarr
+        start: '2020-01-01T00:00:00'
+        end: '2021-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2021_anemoi.zarr
+        start: '2021-01-01T00:00:00'
+        end: '2022-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2022_anemoi.zarr
+        start: '2022-01-01T00:00:00'
+        end: '2023-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2023_anemoi.zarr
+        start: '2023-01-01T00:00:00'
+        end: '2024-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2024_anemoi.zarr
+        start: '2024-01-01T00:00:00'
+        end: '2025-01-01T00:00:00'
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/etas_ssht_zarr_data/etas_ssht_y2025_anemoi.zarr
+        start: '2025-01-01T00:00:00'
+        end: '2026-01-01T00:00:00'
