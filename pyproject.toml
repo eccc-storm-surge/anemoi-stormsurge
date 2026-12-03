@@ -27,6 +27,13 @@ ord_soumet training-data/scripts/launch_pyscript.sh -cpus 256 -cm 690G \
                                                     -args ${PIXI_PROJECT_ROOT} training-data/scripts/interpolate-ssh.py
 '''
 
+level_etas='''
+workers=40
+ord_soumet training-data/scripts/launch_pyscript.sh -cpus 1x1x$workers -cm 640G -waste 85 \
+                                                    -mach moira -t 10800 -jn level_etas.py \
+                                                    -args $PIXI_PROJECT_ROOT training-data/scripts/level_etas.py $workers
+'''
+
 
 [tool.pixi.activation.env]
 LD_LIBRARY_PATH = "${PIXI_PROJECT_ROOT}/.pixi/envs/default/lib"

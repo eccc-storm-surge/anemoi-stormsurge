@@ -8,10 +8,11 @@
 
 work_dir=${1:-"/home/olh001/Python/anemoi-stormsurge"}
 pyscript=${2?"Path to the script should be passed as second arg"}
+shift 2
 
 
 echo "Launching ${pyscript} in ${work_dir}"
 
-cd ${work_dir}
+cd "${work_dir}" || exit 1
 
-pixi run --offline python -u ${pyscript}
+pixi run --offline python -u "${pyscript}" "$@"

@@ -5,3 +5,18 @@ Preprint paper: https://arxiv.org/abs/2601.02090
 Anemoi datasets: https://github.com/ecmwf/anemoi-datasets
 
 Anemoi core: https://github.com/ecmwf/anemoi-core
+
+To submit annual ETAS leveling, run `pixi run level_etas`. For each NetCDF file
+in training-data/gdsps-hindcast/era5-grid/etas_ssht, this subtracts that file's
+per-grid-cell annual time mean from ETAS and writes the full dataset, including
+SSHT, to a file of the same name in training-data/gdsps-hindcast/era5-grid/etas-level_ssht.
+On relaunch, outputs carrying a matching input signature are skipped. Missing,
+unverified, or stale outputs are replaced after successful processing; outputs
+created before completion tracking was added must be processed again.
+The task's `workers` setting controls both the requested CPUs and the number of
+concurrent files. When running the script directly, pass the worker count as its
+optional positional argument (default: 1). Do not run multiple instances at
+once, since they do not coordinate with each other.
+On Moira, the 640G memory request reserves an exclusive node.
+An interrupted job may leave hidden .tmp files in the output directory. Once no
+job is running, these can be removed to recover space.
