@@ -231,3 +231,19 @@ data_set_match/*.zarr/
 data_set_match/etas_ssht_zarr_data/
 data_set_match/configs/etas_ssht_config_[0-9][0-9][0-9][0-9].yaml
 /data_set_match/configs/surge_atm_config_[0-9][0-9][0-9][0-9].yaml
+
+# Generated scientific datasets and model artifacts
+*.nc
+*.nc4
+*.netcdf
+*.zarr/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.grib
+*.grib2
+training-data/combined_anemoi_zarr/
