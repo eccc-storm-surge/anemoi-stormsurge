@@ -9,11 +9,16 @@ version = "0.1.0"
 build-backend = "hatchling.build"
 requires = ["hatchling"]
 
+[tool.pixi.activation.env]
+LD_LIBRARY_PATH = "${PIXI_PROJECT_ROOT}/.pixi/envs/default/lib"
+
 [tool.pixi.workspace]
-channels = ["conda-forge", 
-	"fortiers", 
-	"file:///fs/site7/eccc/cmd/cmd_shared/slib800/conda-cmc/prod", 
-	"https://conda.modular.com/max-nightly"]
+channels = [
+    "conda-forge",
+    "fortiers",
+    "file:///fs/site7/eccc/cmd/cmd_shared/slib800/conda-cmc/prod",
+    "https://conda.modular.com/max-nightly",
+]
 
 platforms = ["linux-64"]
 
@@ -27,14 +32,12 @@ ord_soumet training-data/scripts/launch_pyscript.sh -cpus 256 -cm 690G \
                                                     -args ${PIXI_PROJECT_ROOT} training-data/scripts/interpolate-ssh.py
 '''
 
-
-[tool.pixi.activation.env]
-LD_LIBRARY_PATH = "${PIXI_PROJECT_ROOT}/.pixi/envs/default/lib"
-
 [tool.pixi.dependencies]
 aether = ">=2026.9.1,<2027"
-ipython = ">=9.17.1,<10"
-scipy = ">=1.18.1,<2"
-libstdcxx-ng = ">=16.2.0,<17"
-trimesh = ">=5.1.0,<6"
+datashader = ">=0.19.1,<0.20"
 fasteners = ">=0.20,<0.21"
+ipython = ">=9.17.1,<10"
+libstdcxx-ng = ">=16.2.0,<17"
+scipy = ">=1.18.1,<2"
+termcolor = ">=3.3.0,<4"
+trimesh = ">=5.1.0,<6"
