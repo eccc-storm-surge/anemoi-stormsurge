@@ -1,0 +1,28 @@
+defaults:
+- train_1016__land_weights_0_graph_rollout
+- _self_
+
+# Smoke test: only the date ranges are shrunk to 1993.
+dataloader:
+  training:
+    datasets:
+      data:
+        start: 1993-01-01
+        end: 1993-09-01
+  validation:
+    datasets:
+      data:
+        start: 1993-09-01
+        end: 1993-11-01
+  test:
+    datasets:
+      data:
+        start: 1993-11-01
+        end: 1994-01-01
+
+system:
+  hardware:
+    accelerator: gpu
+    num_gpus_per_node: 4
+    num_nodes: 2
+    num_gpus_per_model: 8

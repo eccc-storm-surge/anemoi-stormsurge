@@ -1,6 +1,6 @@
 [project]
 authors = [{name = "Nils Kristensen", email = ""}]
-dependencies = ["anemoi-training>=0.13.0,<0.14", "anemoi-models>=0.19.0,<0.20", "anemoi-graphs>=0.9.7,<0.10", "anemoi-datasets>=0.5.34,<0.6"]
+dependencies = ["anemoi-training==0.17.1", "anemoi-models==0.19.0", "anemoi-graphs==0.9.7", "anemoi-datasets==0.5.34", "anemoi-inference==0.12.0", "anemoi-transform==0.5.0", "anemoi-utils==0.5.12"]
 name = "anemoi-stormsurge"
 requires-python = ">= 3.11"
 version = "0.1.0"
@@ -38,6 +38,7 @@ datashader = ">=0.19.1,<0.20"
 fasteners = ">=0.20,<0.21"
 ipython = ">=9.17.1,<10"
 libstdcxx-ng = ">=16.2.0,<17"
+pandas = "<3"
 scipy = ">=1.18.1,<2"
 termcolor = ">=3.3.0,<4"
 trimesh = ">=5.1.0,<6"

@@ -1,0 +1,53 @@
+#!/bin/bash
+#PBS -N stormsurge_train_smoketest
+#PBS -l select=1:ncpus=48:ngpus=2:ompthreads=2:vntype=gpu:mem=200gb
+#PBS -l walltime=01:30:00
+#PBS -W umask=0022
+#PBS -o /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/train/train_logs/stormsurge_train_smoketest_no_landGraph_1013.out
+#PBS -e /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/train/train_logs/stormsurge_train_smoketest_no_landGraph_1013.err
+
+
+. r.load.dot /fs/ssm/eccc/cmd/cmds/apps/pixi/202607/00/pixi_0.75.0_all
+set -euo pipefail
+
+ulimit -v unlimited
+export HYDRA_FULL_ERROR=1
+export MLFLOW_ALLOW_FILE_STORE=true
+export PATH=/opt/pbs/bin:${PATH}
+
+TRAIN_DIR=/home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/train
+CONFIG_NAME=train_1013_no_land_graph_smoketest.yaml
+CKPT_ROOT=${TRAIN_DIR}/output/ssh_atmos_global_1993_no_land_graph/checkpoint
+RUN_ID_FILE=${TRAIN_DIR}/.smoketest_run_id
+START_MARKER=${TRAIN_DIR}/.smoketest_chain_started
+
+cd "${TRAIN_DIR}"
+
+# Run id of the chain: first job leaves a marker; later jobs adopt the newest checkpoint dir created after it.
+if [[ ! -f "${RUN_ID_FILE}" ]]; then
+    if [[ -f "${START_MARKER}" ]]; then
+        find "${CKPT_ROOT}" -mindepth 1 -maxdepth 1 -type d -newer "${START_MARKER}" -printf '%T@ %f\n' \
+            | sort -rn | head -n1 | cut -d' ' -f2 > "${RUN_ID_FILE}" || true
+    else
+        touch "${START_MARKER}"
+    fi
+fi
+RUN_ID=""
+[[ -s "${RUN_ID_FILE}" ]] && RUN_ID=$(<"${RUN_ID_FILE}")
+LAST_CKPT="${CKPT_ROOT}/${RUN_ID}/last.ckpt"
+
+# Queue the successor before training so a walltime kill still continues the chain.
+NEXT_JOB=$(qsub -W depend=afterany:"${PBS_JOBID}" "${TRAIN_DIR}/run_training_smoketest.sh")
+echo "Queued successor: ${NEXT_JOB}"
+
+EXTRA_ARGS=()
+[[ -n "${RUN_ID}" && -f "${LAST_CKPT}" ]] && EXTRA_ARGS+=("training.run_id=${RUN_ID}")
+
+# A real failure (not a walltime kill) must break the chain.
+if ! pixi run --offline anemoi-training train --config-name="${CONFIG_NAME}" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}; then
+    qdel "${NEXT_JOB}" || true
+    exit 1
+fi
+
+# Exit 0 means max_epochs/max_steps was reached (a walltime kill never gets here), so end the chain.
+qdel "${NEXT_JOB}" || true

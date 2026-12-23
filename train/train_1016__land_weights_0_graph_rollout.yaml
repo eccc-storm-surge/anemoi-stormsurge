@@ -1,0 +1,15 @@
+defaults:
+- train_1014_no_land_graph_rollout
+- _self_
+
+diagnostics:
+  log:
+    mlflow:
+      experiment_name: 'Land weights 0 graph rollout'
+      run_name: 'train_1016 land weights 0 graph rollout with H100'
+
+system:
+  input:
+    graph: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/graph/graph_anemoi_ocean_weighted.pt
+  output:
+    root: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/train/output/ssh_atmos_global_1993_land_weights_0_graph_rollout
