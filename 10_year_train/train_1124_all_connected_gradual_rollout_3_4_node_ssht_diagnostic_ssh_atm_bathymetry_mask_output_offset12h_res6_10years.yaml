@@ -1,0 +1,213 @@
+defaults:
+- data: zarr
+- dataloader: native_grid
+- diagnostics: evaluation
+- system: example
+- graph: existing
+- model: graphtransformer
+- training: single
+- override hydra/hydra_logging: disabled
+- override hydra/job_logging: disabled
+- _self_
+
+config_validation: False
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+data:
+  datasets:
+    data:
+      forcing:
+      - u10
+      - v10
+      - msl
+      - cos_julian_day
+      - cos_latitude
+      - cos_local_time
+      - cos_longitude
+      - insolation
+      - sin_julian_day
+      - sin_latitude
+      - sin_local_time
+      - sin_longitude
+      - Bathymetry
+      - tmask
+      diagnostic:
+      - SSHT
+      processors:
+        imputer:
+          _target_: anemoi.models.preprocessing.imputer.ConstantImputer
+          _convert_: all
+          config:
+            default: "none"
+            0:
+            - sossheig
+            - SSHT
+            - Bathymetry
+        normalizer:
+          _target_: anemoi.models.preprocessing.normalizer.InputNormalizer
+          config:
+            default: "mean-std"
+            std: []
+            min-max: []
+            max: []
+            none:
+            - cos_julian_day
+            - cos_latitude
+            - cos_local_time
+            - cos_longitude
+            - insolation
+            - sin_julian_day
+            - sin_latitude
+            - sin_local_time
+            - sin_longitude
+            - tmask
+  frequency: 1h
+  timestep: 1h
+
+task:
+  _target_: anemoi.training.tasks.OffsetForecaster
+  input_offsets: ["-1H", "0H"]
+  output_offsets: ["1H", "2H", "3H", "4H", "5H", "6H", "7H", "8H", "9H", "10H", "11H", "12H"]
+  rollout:
+    start: 1
+    epoch_increment: 1
+    maximum: 3
+  validation_rollout: 3
+
+dataloader:
+  num_workers:
+    training: 2
+    validation: 2
+    test: 2
+  batch_size:
+    training: 1
+    validation: 1
+    test: 1
+  limit_batches:
+    training: null
+    validation: null
+    test: null
+  dataset: ${system.input.dataset}
+  model_run_info: null
+  training:
+    datasets:
+      data:
+        dataset_config:
+          dataset: ${dataloader.dataset}
+          frequency: ${data.frequency}
+          drop: [ETAS]
+        start: 1993-01-01
+        end: 2001-01-01
+        trajectory: ${dataloader.model_run_info}
+  validation:
+    datasets:
+      data:
+        dataset_config:
+          dataset: ${dataloader.dataset}
+          frequency: ${data.frequency}
+          drop: [ETAS]
+        start: 2001-01-01
+        end: 2002-01-01
+        trajectory: ${dataloader.model_run_info}
+  test:
+    datasets:
+      data:
+        dataset_config:
+          dataset: ${dataloader.dataset}
+          frequency: ${data.frequency}
+          drop: [ETAS]
+        start: 2002-01-01
+        end: 2003-01-01
+        trajectory: ${dataloader.model_run_info}
+  grid_indices:
+    _target_: anemoi.training.data.grid_indices.MaskedGrid
+    nodes_name: data
+    node_attribute_name: indices_connected_nodes
+
+diagnostics:
+  checkpoint:
+    every_n_minutes:
+      save_frequency: 10
+  plot:
+    parameters:
+    - sossheig
+    - SSHT
+    callbacks: []
+  log:
+    mlflow:
+      enabled: True
+      offline: False
+      authentication: False
+      tracking_uri: http://azathoth2.science.gc.ca:5000
+      experiment_name: 'CMDEM - osw001 - storm surge'
+      run_name: '1124 - All connected SSH + SSHT diagnostic + atmosphere + bathymetry + mask - gradual rollout 1-3 - output 12h - resolution 6 - 4 nodes - 10 years'
+
+system:
+  hardware:
+    accelerator: gpu
+    num_gpus_per_node: 4
+    num_nodes: 4
+    num_gpus_per_model: 2
+  input:
+    dataset:
+      join:
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/training-data/combined_anemoi_zarr/SSH_1993-2025_anemoi.zarr
+        frequency: ${data.frequency}
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/training-data/combined_anemoi_zarr/surge_etas_1993-2025_anemoi.zarr
+        frequency: ${data.frequency}
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/training-data/combined_anemoi_zarr/surge_atm_1993-2025_anemoi.zarr
+        frequency: ${data.frequency}
+      - dataset: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/data_set_match/bathymetry_and_mask_era5_grid_hourly_1993-2024.zarr
+        frequency: ${data.frequency}
+      adjust: ["start", "end"]
+    graph: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge/graph/global_graph_edge_connected_res_6.pt
+    warm_start: null
+  output:
+    root: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge-017/train/output/ssh_ssht_diagnostic_atm_bathymetry_mask_global_1993_1124_all_connected_gradual_rollout_3_4_node_output_offset12h_res6_10years
+
+model:
+  num_channels: 256
+  node_trainable_parameters:
+    data: 0
+    hidden: 0
+  edge_trainable_parameters:
+    data2hidden: 0
+    hidden2hidden: 0
+    hidden2data: 0
+  bounding:
+    datasets:
+      data:
+        - _target_: anemoi.models.layers.bounding.ReluBounding
+          variables: []
+
+training:
+  accum_grad_batches: 4
+  training_loss:
+    datasets:
+      data:
+        _target_: anemoi.training.losses.MSELoss
+        scalers: ['general_variable', 'nan_mask_weights', 'node_weights', 'time_steps']
+        ignore_nans: False
+  validation_metrics:
+    datasets:
+      data:
+        mse:
+          _target_: anemoi.training.losses.MSELoss
+          scalers: ['node_weights', 'time_steps']
+          ignore_nans: True
+  precision: bf16-mixed
+  metrics:
+    datasets:
+      data: [sossheig]
+  run_id: null
+  fork_run_id: null
+  transfer_learning: False
+  load_weights_only: False
+  max_epochs: 4
+  max_steps: 50000
+  optimization:
+    lr: 6.25e-4

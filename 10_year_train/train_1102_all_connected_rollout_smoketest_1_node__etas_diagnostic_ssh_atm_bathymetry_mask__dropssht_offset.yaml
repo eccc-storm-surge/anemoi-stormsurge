@@ -1,0 +1,21 @@
+defaults:
+- train_1102_all_connected_rollout_1_node_etas_diagnostic_ssh_atm_bathymetry_mask_dropssht_offset # Base config for the SSH+atmos offset rollout with diagnostic ETAS.
+- _self_
+
+# Smoke test: only the date ranges are shrunk to 1993.
+dataloader:
+  training:
+    datasets:
+      data:
+        start: 1993-01-01
+        end: 1993-09-01
+  validation:
+    datasets:
+      data:
+        start: 1993-09-01
+        end: 1993-11-01
+  test:
+    datasets:
+      data:
+        start: 1993-11-01
+        end: 1994-01-01

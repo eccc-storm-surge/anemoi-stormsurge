@@ -1,0 +1,32 @@
+defaults:
+- train_1029_all_connected_rollout_6_1_node_etas_ssh_atm_bathymetry_mask_dropssht_offset # Base config for the ETAS+SSH+atmos offset rollout=6 experiment.
+- _self_
+
+# Smoke test: date ranges are shrunk to 1993; output root and MLflow names are separated from the full run.
+dataloader:
+  training:
+    datasets:
+      data:
+        start: 1993-01-01
+        end: 1993-09-01
+  validation:
+    datasets:
+      data:
+        start: 1993-09-01
+        end: 1993-11-01
+  test:
+    datasets:
+      data:
+        start: 1993-11-01
+        end: 1994-01-01
+
+system:
+  output:
+    # Separate root so smoke-test checkpoints never mix with the full rollout=6 run.
+    root: /home/osw001/data/ppp7/surge_anemoi_project/anemoi-stormsurge-017/train/output/smoketest_etas_ssh_atm_bathymetry_mask_dropssht_global_1993_all_connected_rollout_6_offset_t2_017_1029
+
+diagnostics:
+  log:
+    mlflow:
+      experiment_name: 'SMOKETEST 1029 All connected ETAS+SSH+atmos+bathymetry+mask rollout=6 4 GPU Offset (t-2)'
+      run_name: 'SMOKETEST 1029 All Connected ETAS+SSH+Atmos+Bathy+Mask rollout=6 4 GPU Offset (t-2)'
